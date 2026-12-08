@@ -11,6 +11,8 @@ export default function SessionPage() {
   if (idx < 0) return <Navigate to="/" replace />;
   const s = SESSIONS[idx];
   const prev = SESSIONS[idx - 1], next = SESSIONS[idx + 1];
+  // Espacios pequeños (small1, small2...) al final de la columna
+  const smallPhotos = MEDIA_SLOTS.filter((m) => m.id.startsWith(`${s.id}-small`));
   // Fotos extra (img4, img5...) que se muestran debajo del video
   const extraPhotos = MEDIA_SLOTS.filter((m) => new RegExp(`^${s.id}-img[4-9]$`).test(m.id));
 
@@ -71,6 +73,12 @@ export default function SessionPage() {
               <MediaSlot id={`${s.id}-video`} />
               {/* Debajo del video: más espacios para fotos */}
               {extraPhotos.map((m) => <MediaSlot key={m.id} id={m.id} />)}
+              {/* Al final: espacios pequeños en fila */}
+              {smallPhotos.length > 0 && (
+                <div className="media-small">
+                  {smallPhotos.map((m) => <MediaSlot key={m.id} id={m.id} />)}
+                </div>
+              )}
             </div>
           </aside>
         </div>

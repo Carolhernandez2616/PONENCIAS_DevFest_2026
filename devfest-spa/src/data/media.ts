@@ -7,6 +7,10 @@ export interface MediaSlotDef { id: string; type: "image" | "video"; src: string
 // Fotos extra por ponencia, ubicadas debajo del video (img4, img5, ...). Pon 0 para volver a 4 espacios por ponencia.
 export const EXTRA_PHOTOS = 4;
 
+// Espacios pequeños (cuadrados, en fila de 3) debajo de las fotos extra: s1-small1.jpg, s1-small2.jpg...
+// Pon 0 para quitarlos.
+export const SMALL_PHOTOS = 3;
+
 const session = (n: number): MediaSlotDef[] => [
   { id: `s${n}-img1`, type: "image", src: `/media/s${n}-img1.jpg`, label: { es: `Sesión ${n} · imagen 1`, en: `Session ${n} · image 1` } },
   { id: `s${n}-img2`, type: "image", src: `/media/s${n}-img2.jpg`, label: { es: `Sesión ${n} · imagen 2`, en: `Session ${n} · image 2` } },
@@ -16,6 +20,10 @@ const session = (n: number): MediaSlotDef[] => [
     const k = i + 4;
     return { id: `s${n}-img${k}`, type: "image", src: `/media/s${n}-img${k}.jpg`, label: { es: `Sesión ${n} · imagen ${k}`, en: `Session ${n} · image ${k}` } };
   }),
+  ...Array.from({ length: SMALL_PHOTOS }, (_, i): MediaSlotDef => ({
+    id: `s${n}-small${i + 1}`, type: "image", src: `/media/s${n}-small${i + 1}.jpg`,
+    label: { es: `Sesión ${n} · foto pequeña ${i + 1}`, en: `Session ${n} · small photo ${i + 1}` },
+  })),
 ];
 
 export const MEDIA_SLOTS: MediaSlotDef[] = [

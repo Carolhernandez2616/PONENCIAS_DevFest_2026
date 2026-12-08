@@ -112,3 +112,25 @@ h1, h2, h3, h4 { font-family: "Bricolage Grotesque", sans-serif; letter-spacing:
 .media-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .media-pair .slot img, .media-pair .slot-empty { aspect-ratio: 1 / 1; }
 .media-pair .slot-empty small, .media-pair .slot-empty strong { font-size: .75rem; }
+
+/* Espacios pequeños: cuadrados, 3 por fila, con marco más fino */
+.media-small { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+.media-small .slot { margin: 0; }
+.media-small .slot-frame { border-width: 4px; border-radius: 16px; }
+.media-small .slot img, .media-small .slot-empty { aspect-ratio: 1 / 1; }
+.media-small .slot-empty { padding: .25rem; }
+.media-small .slot-empty small, .media-small .slot-empty .btn { display: none; } /* solo queda el texto corto */
+.media-small .slot-empty strong { font-size: .7rem; }
+
+/* Imagen ampliada (lightbox) */
+.zoomable { cursor: zoom-in; transition: transform .25s; }
+.zoomable:hover { transform: scale(1.03); }
+.lightbox { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 3.5rem 1rem 1rem;
+  background: rgba(20, 8, 30, .88); backdrop-filter: blur(6px); animation: fadein .2s ease; }
+.lightbox-frame { border: 6px solid transparent; border-radius: 22px; overflow: hidden; line-height: 0;
+  background: linear-gradient(#000, #000) padding-box, var(--rainbow) border-box; animation: spin 5s linear infinite, pop .25s ease;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .6); }
+.lightbox-frame img { display: block; max-width: min(92vw, 1200px); max-height: 82vh; width: auto; height: auto; object-fit: contain; }
+.lightbox-close { position: absolute; top: 1rem; right: 1rem; width: 2.8rem; height: 2.8rem; padding: 0; display: grid; place-items: center; font-size: 1.1rem; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { from { transform: scale(.94); } to { transform: scale(1); } }
